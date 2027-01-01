@@ -13,7 +13,7 @@ const CONFIG = {
    En semifinales y final también puedes poner los equipos: equipos: ['Zizur', 'Amaya']
    Si hay empate en eliminatorias: penaltis: [4, 3] */
 const RESULTADOS = {
-  p1: { marcador: 1-0 }, // Lezkairu - Bidezarra A
+  p1: { marcador: null }, // Lezkairu - Bidezarra A
   p2: { marcador: null }, // Zizur - Bidezarra B
   p3: { marcador: null }, // Bidezarra A - Burladés
   p4: { marcador: null }, // Bidezarra B - Amaya
