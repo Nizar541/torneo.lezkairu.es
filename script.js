@@ -4,7 +4,7 @@
 const CONFIG = {
   // Fecha y hora de inicio. Vacío = por confirmar.
   // Formato: 'AAAA-MM-DDT16:00:00+02:00' (verano) o '+01:00' (invierno)
-  fecha: '',
+  fecha: '2027-01-03T16:00:00+01:00',
   // Solo si dos equipos empatan en todo: escribe el orden decidido por la organización
   desempate: { A: [], B: [] }
 };
