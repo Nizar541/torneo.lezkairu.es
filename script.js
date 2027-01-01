@@ -9,11 +9,19 @@ const CONFIG = {
   desempate: { A: [], B: [] }
 };
 
-/* Resultados: marcador: [local, visitante]
-   Penaltis (solo eliminatorias empatadas): penaltis: [local, visitante] */
+/* Cambia null por el resultado: marcador: [2, 1]
+   En semifinales y final también puedes poner los equipos: equipos: ['Zizur', 'Amaya']
+   Si hay empate en eliminatorias: penaltis: [4, 3] */
 const RESULTADOS = {
-  // p1: { marcador: [GOLES, GOLES] },
-  // sf1: { marcador: [GOLES, GOLES], penaltis: [GOLES, GOLES] },
+  p1: { marcador: null }, // Lezkairu - Bidezarra A
+  p2: { marcador: null }, // Zizur - Bidezarra B
+  p3: { marcador: null }, // Bidezarra A - Burladés
+  p4: { marcador: null }, // Bidezarra B - Amaya
+  p5: { marcador: null }, // Lezkairu - Burladés
+  p6: { marcador: null }, // Zizur - Amaya
+  sf1: { equipos: null, marcador: null, penaltis: null },
+  sf2: { equipos: null, marcador: null, penaltis: null },
+  final: { equipos: null, marcador: null, penaltis: null }
 };
 
 /* ===== DATOS DEL TORNEO ===== */
@@ -63,6 +71,12 @@ function ganador(p) {
   return a === b ? null : p.e[a > b ? 0 : 1];
 }
 
+// Los equipos escritos a mano tienen prioridad sobre los calculados
+function aMano(p) {
+  const equipos = res(p.id).equipos;
+  if (equipos) { p.e = equipos; p.provisional = false; }
+}
+
 function resolverEliminatorias() {
   const A = clasificacion('A'), B = clasificacion('B');
   const puesto = (t, i, g) => t[i].fijo ? t[i].n : `${i + 1}.º Grupo ${g}`;
@@ -71,9 +85,11 @@ function resolverEliminatorias() {
   sf2.e = [puesto(B, 0, 'B'), puesto(A, 1, 'A')];
   sf1.provisional = !(A[0].fijo && B[1].fijo);
   sf2.provisional = !(B[0].fijo && A[1].fijo);
+  [sf1, sf2].forEach(aMano);
   const g1 = ganador(sf1), g2 = ganador(sf2);
   final.e = [g1 || 'Ganador SF1', g2 || 'Ganador SF2'];
   final.provisional = !(g1 && g2);
+  aMano(final);
 }
 
 function texto(p) {
