@@ -44,6 +44,10 @@ const PARTIDOS = [
 const $ = s => document.querySelector(s);
 const res = id => RESULTADOS[id] || {};
 
+// Equipo favorito (se recuerda en cada móvil)
+let miEquipo = '';
+try { miEquipo = localStorage.getItem('miEquipo') || ''; } catch (e) {}
+
 function clasificacion(g) {
   const t = GRUPOS[g].map(n => ({ n, pj: 0, v: 0, e: 0, d: 0, gf: 0, gc: 0, pts: 0 }));
   PARTIDOS.filter(p => p.g === g && res(p.id).marcador).forEach(p => {
@@ -104,7 +108,7 @@ function escudo(nombre) {
   return claves[nombre] ? `<img class="logo" src="${logos()[claves[nombre]]}" alt="">` : '';
 }
 
-const fila = p => `<li class="partido ${p.id === 'final' ? 'final' : ''}">
+const fila = p => `<li class="partido ${p.id === 'final' ? 'final' : ''} ${p.e.includes(miEquipo) ? 'mio' : ''}">
   <time>${p.hora}<small>${p.nombre || 'Grupo ' + p.g}</small></time>
   <span class="local">${p.e[0]} ${escudo(p.e[0])}</span><div class="marcador">${texto(p)}</div><span>${escudo(p.e[1])} ${p.e[1]}</span></li>`;
 
@@ -117,7 +121,7 @@ function pintarGrupos() {
 function pintarTablas() {
   $('#tablas').innerHTML = Object.keys(GRUPOS).map(g => `<div class="tabla"><h3>Grupo ${g}</h3><table>
     <thead><tr><th>Pos</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th class="gf">GF</th><th class="gf">GC</th><th>DG</th><th>Pts</th></tr></thead>
-    <tbody>${clasificacion(g).map((x, i) => `<tr class="${x.fijo && i < 2 ? 'pasa' : ''}">
+    <tbody>${clasificacion(g).map((x, i) => `<tr class="${x.fijo && i < 2 ? 'pasa' : ''} ${x.n === miEquipo ? 'mio' : ''}">
     <td>${x.pj ? i + 1 : '-'}</td><td>${escudo(x.n)} ${x.n}</td><td>${x.pj}</td><td>${x.v}</td><td>${x.e}</td><td>${x.d}</td>
     <td class="gf">${x.gf}</td><td class="gf">${x.gc}</td><td>${x.gf - x.gc}</td><td>${x.pts}</td></tr>`).join('')}</tbody></table></div>`).join('');
 }
@@ -161,12 +165,48 @@ document.head.insertAdjacentHTML('beforeend', `<style>
   .logo{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;vertical-align:middle}
   .grupo .logo{width:52px;height:52px}
   td .logo{width:24px;height:24px;border-radius:5px;margin-right:4px}
+  .partido.mio{outline:3px solid var(--amarillo);outline-offset:-3px}
+  tr.mio{background:#ffd51f2b}
+  .campeon-portada{margin-bottom:24px;font:800 italic 2.2rem var(--titulo);color:var(--amarillo)}
+  .campeon-portada .logo{display:block;width:130px;height:130px;margin:0 auto 10px;border-radius:24px;box-shadow:0 0 60px var(--amarillo)}
+  .confeti{position:absolute;top:-20px;width:9px;height:16px;z-index:2;pointer-events:none;animation:caer linear infinite}
+  @keyframes caer{to{transform:translateY(110vh) rotate(720deg)}}
+  @media(prefers-reduced-motion:reduce){.confeti{display:none}}
   @media(max-width:560px){.partido .logo{display:block;width:40px;height:40px;margin:0 0 4px}.partido .local .logo{margin-left:auto}.partido .local{display:flex;flex-direction:column-reverse}}
 </style>`);
+
+/* ===== CELEBRACIÓN DEL CAMPEÓN ===== */
+function celebrar() {
+  const campeon = ganador(PARTIDOS[8]);
+  if (!campeon) return;
+  const portada = $('#inicio');
+  portada.insertAdjacentHTML('afterbegin', `<div class="campeon-portada">${escudo(campeon)}¡${campeon}, campeón!</div>`);
+  const colores = ['#ffd51f', '#1f6bff', '#fff'];
+  for (let i = 0; i < 60; i++) {
+    portada.insertAdjacentHTML('beforeend', `<i class="confeti" aria-hidden="true" style="left:${Math.random() * 100}%;background:${colores[i % 3]};animation-duration:${3 + Math.random() * 4}s;animation-delay:-${Math.random() * 7}s"></i>`);
+  }
+}
+
+/* ===== MI EQUIPO ===== */
+function selectorMiEquipo() {
+  $('#partidos').insertAdjacentHTML('beforebegin', '<label for="mio">⭐ Mi equipo</label><select id="mio"><option value="">Ninguno</option></select>');
+  const lista = $('#mio');
+  Object.values(GRUPOS).flat().forEach(n => lista.add(new Option(n, n)));
+  lista.value = miEquipo;
+  lista.addEventListener('change', () => {
+    miEquipo = lista.value;
+    try { localStorage.setItem('miEquipo', miEquipo); } catch (e) {}
+    pintarCalendario($('[data-f][aria-pressed="true"]').dataset.f);
+    pintarTablas();
+    pintarResultados($('#equipo').value);
+  });
+}
 
 /* ===== INICIO E INTERACCIÓN ===== */
 resolverEliminatorias();
 pintarGrupos(); pintarCalendario(); pintarTablas(); pintarCuadro(); pintarResultados(); cuentaAtras();
+selectorMiEquipo();
+celebrar();
 
 Object.values(GRUPOS).flat().forEach(n => $('#equipo').add(new Option(n, n)));
 $('#equipo').addEventListener('change', e => pintarResultados(e.target.value));
