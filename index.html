@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.º Infantil JJDD | Torneo de fútbol en Soto de Lezkairu</title>
+<meta name="description" content="Grupos, calendario, clasificación, resultados y eliminatorias del torneo 2.º Infantil JJDD en Soto de Lezkairu.">
+<meta name="theme-color" content="#050d26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="#inicio"><b>JJDD</b> 2.º Infantil</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#grupos">Grupos</a>
+    <a href="#calendario">Calendario</a>
+    <a href="#clasificacion">Clasificación</a>
+    <a href="#eliminatorias">Eliminatorias</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="portada">
+    <div class="campo" aria-hidden="true"></div>
+    <h1><span>2.º Infantil</span> <strong>JJDD</strong></h1>
+    <p class="lema">Seis equipos, nueve partidos y una final en Soto de Lezkairu.</p>
+    <div class="acciones">
+      <a class="boton principal" href="#calendario">Ver calendario</a>
+      <a class="boton" href="#resultados">Consultar resultados</a>
+    </div>
+    <div class="cuenta">
+      <p id="cuenta-texto"></p>
+      <div class="reloj" role="timer">
+        <div><b id="d">--</b>días</div><div><b id="h">--</b>horas</div>
+        <div><b id="m">--</b>min</div><div><b id="s">--</b>seg</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grupos">
+    <h2>Grupos</h2>
+    <div id="lista-grupos" class="dos"></div>
+  </section>
+
+  <section id="calendario">
+    <h2>Calendario</h2>
+    <div class="filtros" role="group" aria-label="Filtrar partidos">
+      <button data-f="todos" aria-pressed="true">Todos</button>
+      <button data-f="A" aria-pressed="false">Grupo A</button>
+      <button data-f="B" aria-pressed="false">Grupo B</button>
+      <button data-f="KO" aria-pressed="false">Eliminatorias</button>
+    </div>
+    <ol id="partidos" class="partidos"></ol>
+  </section>
+
+  <section id="clasificacion">
+    <h2>Clasificación</h2>
+    <div id="tablas" class="dos"></div>
+    <p class="nota">Victoria 3 puntos, empate 1. Desempate por diferencia de goles y goles a favor. Los dos primeros de cada grupo pasan a semifinales.</p>
+  </section>
+
+  <section id="eliminatorias">
+    <h2>El camino a la final</h2>
+    <div id="cuadro" class="cuadro"></div>
+    <ul class="formato">
+      <li><b>25 min</b>cada semifinal</li>
+      <li><b>15 min</b>de descanso antes de la final</li>
+      <li><b>2 × 20 min</b>la final</li>
+    </ul>
+  </section>
+
+  <section id="resultados">
+    <h2>Resultados</h2>
+    <label for="equipo">Elige un equipo</label>
+    <select id="equipo"><option value="">Todos los equipos</option></select>
+    <ol id="lista-resultados" class="partidos" aria-live="polite"></ol>
+  </section>
+
+  <section id="ubicacion">
+    <h2>Soto de Lezkairu</h2>
+    <iframe title="Mapa de Soto de Lezkairu" loading="lazy" src="https://maps.google.com/maps?q=Soto%20de%20Lezkairu%2C%20Pamplona&z=15&output=embed"></iframe>
+    <a class="boton principal" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Soto%20de%20Lezkairu%2C%20Pamplona">Cómo llegar</a>
+  </section>
+</main>
+
+<footer>2.º Infantil JJDD, Soto de Lezkairu</footer>
+<script src="script.js"></script>
+</body>
+</html>
